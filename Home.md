@@ -1,13 +1,13 @@
-# FirefoxAutomationHelper wiki!
+# Firefox Automation Helper Extension wiki!
 
-##Automation Helper Extension
+##Automation Helper
 
 One of the problems in Web testing is to detected when a page finish loading in a WebBrowser, specially when ajax calls are involved. This Extension addresses helps solving this problem, it intercepts the http requests and response inside the browser and provides the number of pending HTTP requests.
 
 The Extension implements a simple Web interface that provides a JSON structure containing the network activity information:
 
- - Number of pending HTTP requests.
- - The elapsed time in ms from the last change of the HTTP requests counter.
+- Number of pending HTTP requests.
+- The elapsed time in ms from the last change of the HTTP requests counter.
  
 This information can be used by a Test Framework to determine when the browser finished all network activities:
 
@@ -41,14 +41,16 @@ The library contains 2 Python functions:
 
   The RobotFramework is testing the urls:
 
-      - http://www.mycompany.pt
-      - http://corp.buyWine.pt
+- http://www.mycompany.pt
+- http://corp.buyWine.pt
 
-   Then the Robot script should execute the instruction:
+Then the Robot script should execute one of the instruction:
 
         
-      SetDomainList(".mycomany.,.buyWine.") or
-      SetDomainList(".mycomany.pt,.buyWine.pt") or 
+      SetDomainList(".mycomany.,.buyWine.")
+      or
+      SetDomainList(".mycomany.pt,.buyWine.pt") 
+      or
       SetDomainList("www.mycomany.pt,corp.buyWine.pt")
 
 
@@ -61,9 +63,6 @@ The library contains 2 Python functions:
  
  Example of a Robot script using the interface:
  
-    HomePage e Login
-        KillFirefox
-        ${profile_dir}    CreateProfile    ${FF_PROFILE}
         open browser    ${SERVER}    ff    ff_profile_dir=${FF_PROFILE}
         Maximize Browser Window
         SetDomainList    .amazon.
