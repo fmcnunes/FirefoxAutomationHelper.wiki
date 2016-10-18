@@ -31,40 +31,47 @@ This Extension provides an internal WebServer running on port 8080 with 3 pages:
 
 A Python Library provides the interface (included in the source):
 
-def SetDomainList(domainList):
-    r = requests.get('http://localhost:8080/domainlist=' + domainList);
-    return 1;
-    
-def ResetFFCounters(domainList):
-    r = requests.get('http://localhost:8080/reset');
-    return 1;
-    
-def WaitForNetwork(maxTimeWaitTime, waitTimeAfterDownload):
-    ' funcao teste'
-    for x in range(0, int(maxTimeWaitTime)):
-        time.sleep( 1 );
-        try:
-            r = requests.get('http://localhost:8080');
-            result = r.json();
-            if int(result['Counter']) == 0 and int(result['Elapsed'] > int(waitTimeAfterDownload)*1000):
-                return 0;
-        except:
-            print "Erro"
-    return 1;
+The library contains 2 Python functions:
+
+ - SetDomainList(domainList)
+
+  Sets the domain list of all Urls to account requests in the browser.
+
+  Example:
+
+  The RobotFramework is testing the urls:
+
+      - http://www.mycompany.pt
+      - http://corp.buyWine.pt
+
+   Then the Robot script should execute the instruction:
+
+        
+      SetDomainList(".mycomany.,.buyWine.") or
+      SetDomainList(".mycomany.pt,.buyWine.pt") or 
+      SetDomainList("www.mycomany.pt,corp.buyWine.pt")
+
+
+ - WaitForNetwork(maxTimeWaitTime, waitTimeAfterDownload):
+
+ This functions waits until 'waitTimeAfterDownload' seconds pass since the number 
+ of pending http requests in the browser reached zero.
+
+  maxTimeWaitTime is the total maximum wait time.
  
  Example of a Robot script using the interface:
  
  
- *** Test Cases ***
-HomePage e Login
-    KillFirefox
-    ${profile_dir}    CreateProfile    ${FF_PROFILE}
-    open browser    ${SERVER}    ff    ff_profile_dir=${FF_PROFILE}
-    Maximize Browser Window
-    SetDomainList    .amazon.
-    WaitForNetwork    30    ${waitTimeAfterDownload}
-    Input Text    iUserCode    ${UserAccount}
-    Click Element    aLogin
+     *** Test Cases ***
+    HomePage e Login
+        KillFirefox
+        ${profile_dir}    CreateProfile    ${FF_PROFILE}
+        open browser    ${SERVER}    ff    ff_profile_dir=${FF_PROFILE}
+        Maximize Browser Window
+        SetDomainList    .amazon.
+        WaitForNetwork    30    ${waitTimeAfterDownload}
+        Input Text    iUserCode    ${UserAccount}
+        Click Element    aLogin
  
 
 
