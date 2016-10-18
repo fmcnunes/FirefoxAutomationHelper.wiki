@@ -61,8 +61,6 @@ The library contains 2 Python functions:
  
  Example of a Robot script using the interface:
  
- 
-     *** Test Cases ***
     HomePage e Login
         KillFirefox
         ${profile_dir}    CreateProfile    ${FF_PROFILE}
