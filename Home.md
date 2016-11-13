@@ -7,7 +7,8 @@ One of the problems in Web testing is to detected when a page finish loading in 
 The Extension implements a simple Web interface that provides a JSON structure containing the network activity information:
 
 - Number of pending HTTP requests.
-- The elapsed time in ms from the last change of the HTTP requests counter.
+- Total number of HTTP requests.
+- The elapsed time in ms from the last change of the pending HTTP requests counter.
  
 This information can be used by a Test Framework to determine when the browser finished all network activities:
 
