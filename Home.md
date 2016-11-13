@@ -23,7 +23,7 @@ This Extension provides an internal WebServer running on port 8080 with 3 pages:
  
 - GET http://localhost/ - Returns a JSON response with all metrics collected. Example:
 
- { "Counter": 0, "Elapsed": 3525, "Version": 1, "DomainList": "mozilla.org,google.pt"}
+ { "Counter": 0, "CounterTotal": 3,"LastEvent": 4445,"LastReset": 11234, "Version": 1, "DomainList": "mozilla.org,google.pt"}
  
 ## Example of use:
 
